@@ -6,6 +6,14 @@ using UnityEngine;
 
 public class Level : MonoBehaviour
 {
+    [System.Serializable]
+    public struct LevelInfo
+	{
+        public string LevelData;
+        public Vector2Int PlayerPosition;
+        public Vector2Int MinotaurPosition;
+	}
+
     const float TileSize = 1f;
 
     public GameObject TilePrefab;
@@ -13,15 +21,19 @@ public class Level : MonoBehaviour
     public Color TileColor;
     public Color TileOffsetColor;
 
+    public Character player;
+    public Character minotaur;
+
     public string LevelData;
-    public string LevelDataTest;
+
+    public LevelInfo[] Levels;
 
     List<Tile> tiles = new List<Tile>();
 
     void Start()
     {
         SpawnTiles(16, 16);
-        LoadFromLevelData(LevelDataTest);
+        LoadLevel(Levels[0]);
     }
 
     // Initial placement of level tiles.
@@ -48,6 +60,13 @@ public class Level : MonoBehaviour
 		}
 	}
 
+    public void LoadLevel(LevelInfo info)
+	{
+        LoadFromLevelData(info.LevelData);
+        player.SetPosition(info.PlayerPosition);
+        minotaur.SetPosition(info.MinotaurPosition);
+	}
+
     // Writes current level data to the LevelData field.
     public void UpdateLevelData()
 	{
@@ -60,7 +79,7 @@ public class Level : MonoBehaviour
 	}
 
     // Loads level data from a string.
-    public void LoadFromLevelData(string levelData)
+    void LoadFromLevelData(string levelData)
 	{
         foreach (string tile in levelData.Split(';'))
 		{
