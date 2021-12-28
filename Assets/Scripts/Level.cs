@@ -15,6 +15,7 @@ public class Level : MonoBehaviour
 	}
 
     const float TileSize = 1f;
+    const int FieldSize = 16;
 
     public GameObject TilePrefab;
 
@@ -32,7 +33,7 @@ public class Level : MonoBehaviour
 
     void Start()
     {
-        SpawnTiles(16, 16);
+        SpawnTiles(FieldSize, FieldSize);
         LoadLevel(Levels[0]);
     }
 
@@ -60,6 +61,14 @@ public class Level : MonoBehaviour
 		}
 	}
 
+    // Get tile by its indices.
+    public Tile GetTile(int x, int y)
+	{
+        return tiles[y * FieldSize + x];
+	}
+
+
+    // Load level data and characters position.
     public void LoadLevel(LevelInfo info)
 	{
         LoadFromLevelData(info.LevelData);
