@@ -13,11 +13,15 @@ public class Level : MonoBehaviour
     public Color TileColor;
     public Color TileOffsetColor;
 
+    public string LevelData;
+    public string LevelDataTest;
+
     List<Tile> tiles = new List<Tile>();
 
     void Start()
     {
         SpawnTiles(16, 16);
+        LoadFromLevelData(LevelDataTest);
     }
 
     // Initial placement of level tiles.
@@ -41,6 +45,32 @@ public class Level : MonoBehaviour
                 if (isOffset)
                     renderer.color = TileOffsetColor;
 			}
+		}
+	}
+
+    // Writes current level data to the LevelData field.
+    public void UpdateLevelData()
+	{
+        foreach (Tile tile in tiles)
+		{
+            if (tile.wall == Tile.Wall.None)
+                continue; // Ignore empty tiles
+            LevelData += string.Format("{0},{1};", tile.name, (int)tile.wall);
+		}
+	}
+
+    // Loads level data from a string.
+    public void LoadFromLevelData(string levelData)
+	{
+        foreach (string tile in levelData.Split(';'))
+		{
+            if (tile.Length == 0)
+                continue;
+            string[] fields = tile.Split(',');
+            string name = fields[0];
+            string wall = fields[1];
+            Tile script = transform.Find(name).GetComponent<Tile>();
+            script.wall = (Tile.Wall)System.Convert.ToInt32(wall);
 		}
 	}
 }

@@ -238,6 +238,8 @@ MonoBehaviour:
   TilePrefab: {fileID: 7723073228881496548, guid: b61458ab5379cb848af2b4d0706344ad, type: 3}
   TileColor: {r: 0.18867922, g: 0.18867922, b: 0.18867922, a: 1}
   TileOffsetColor: {r: 0.2264151, g: 0.2264151, b: 0.2264151, a: 1}
+  LevelData: 
+  LevelDataTest: 
 --- !u!4 &1413684839
 Transform:
   m_ObjectHideFlags: 0

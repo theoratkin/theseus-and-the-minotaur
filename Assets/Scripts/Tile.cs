@@ -11,10 +11,13 @@ public class Tile : MonoBehaviour
     GameObject wallH = null;
     GameObject wallV = null;
 
+    Level level = null;
+
     void Start()
     {
         wallH = transform.Find("h").gameObject;
         wallV = transform.Find("v").gameObject;
+        level = transform.parent.GetComponent<Level>();
         UpdateWall();
     }
 
@@ -52,5 +55,6 @@ public class Tile : MonoBehaviour
     void OnValidate()
     {
         UpdateWall();
+        level?.UpdateLevelData();
     }
 }
