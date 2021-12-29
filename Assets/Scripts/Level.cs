@@ -10,6 +10,7 @@ public class Level : MonoBehaviour
     [System.Serializable]
     public struct LevelInfo
 	{
+        public string Commentary;
         public string LevelData;
         public Vector2Int PlayerPosition;
         public Vector2Int MinotaurPosition;
@@ -83,7 +84,7 @@ public class Level : MonoBehaviour
 
     public void Restart()
 	{
-        LoadLevel(Levels[level]);
+        LoadLevel(Levels[level], false);
 	}
 
     public void PreviousLevel()
@@ -105,13 +106,15 @@ public class Level : MonoBehaviour
 	}
 
     // Load level data and characters position.
-    public void LoadLevel(LevelInfo info)
+    public void LoadLevel(LevelInfo info, bool loadData = true)
 	{
-        LoadFromLevelData(info.LevelData);
+        if (loadData)
+			LoadFromLevelData(info.LevelData);
         player.SetPosition(info.PlayerPosition);
         minotaur.SetPosition(info.MinotaurPosition);
         GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
         UI.SetLevelNumber(level + 1);
+        UI.SetLevelCommentary(info.Commentary);
         UI.SetGameoverText(false);
         IsGameOver = false;
         history.Wipe();

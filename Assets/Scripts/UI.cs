@@ -6,7 +6,8 @@ using UnityEngine.UI;
 public class UI : MonoBehaviour
 {
 	GameObject gameOver;
-	Text levelText;
+	Text levelNumber;
+	Text levelCommentary;
 
 	public Level Level;
 	public History history;
@@ -14,7 +15,8 @@ public class UI : MonoBehaviour
 	private void Start()
 	{
 		gameOver = transform.Find("bottom/gameover").gameObject;
-		levelText = transform.Find("top/level_text").GetComponent<Text>();
+		levelNumber = transform.Find("top/level_text").GetComponent<Text>();
+		levelCommentary = transform.Find("top/comment").GetComponent<Text>();
 	}
 
 	public void SetGameoverText(bool state)
@@ -24,7 +26,12 @@ public class UI : MonoBehaviour
 
 	public void SetLevelNumber(int number)
 	{
-        levelText.text = string.Format("Level {0}", number);
+        levelNumber.text = string.Format("Level {0}", number);
+	}
+
+	public void SetLevelCommentary(string text)
+	{
+		levelCommentary.text = text;
 	}
 
 	public void OnButtonClick(string name)
