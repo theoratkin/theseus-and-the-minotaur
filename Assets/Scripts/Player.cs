@@ -8,8 +8,10 @@ public class Player : Character
 {
     public Minotaur minotaur;
 
-    void Update()
+    protected override void Update()
     {
+        base.Update();
+
         // Restart level.
         if (Input.GetKeyDown(KeyCode.R))
             level.Restart();
@@ -40,6 +42,11 @@ public class Player : Character
         // Minotaur moves if player moves.
         if (oldPos != position)
             minotaur.TakeTurn();
+    }
+
+	protected override void OnStop()
+	{
+		base.OnStop();
 
         // Victory.
         if (level.GetTile(position.x, position.y).Exit)
@@ -51,5 +58,5 @@ public class Player : Character
         // Game over.
         if (minotaur.position == position)
             level.GameOver();
-    }
+	}
 }

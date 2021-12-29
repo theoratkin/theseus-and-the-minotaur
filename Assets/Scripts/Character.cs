@@ -6,14 +6,42 @@ using UnityEngine;
 
 public class Character : MonoBehaviour
 {
+    public float Speed = 6f;
+
     public Vector2Int position { get; protected set; }
 
     protected Level level;
+
+    bool moving = false;
+    List<Vector2Int> moveQueue = new List<Vector2Int>();
 
     void Start()
     {
         level = GameObject.Find("level").GetComponent<Level>();
     }
+
+    protected virtual void Update()
+	{
+        if (moving)
+		{
+			transform.position = Vector2.MoveTowards(transform.position, moveQueue[0], Time.deltaTime * Speed);
+            if (Vector3.Distance(transform.position, new Vector3(moveQueue[0].x, moveQueue[0].y)) < 0.01)
+			{
+                transform.position = new Vector2(moveQueue[0].x, moveQueue[0].y);
+                moveQueue.RemoveAt(0);
+                if (moveQueue.Count == 0)
+				{
+					moving = false;
+                    OnStop();
+				}
+			}
+		}
+	}
+
+    protected virtual void OnStop()
+	{
+
+	}
 
     // Set character's position on the grid.
     public void SetPosition(Vector2Int pos)
@@ -27,7 +55,11 @@ public class Character : MonoBehaviour
 	{
         bool canMove = CanMove(dir);
         if (canMove)
-			SetPosition(position + dir);
+		{
+            moving = true;
+			position = position + dir;
+            moveQueue.Add(position);
+		}
         return canMove;
 	}
 
