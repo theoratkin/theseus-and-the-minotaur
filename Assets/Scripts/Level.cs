@@ -60,6 +60,7 @@ public class Level : MonoBehaviour
     {
         SpawnTiles(FieldSize, FieldSize);
         LoadLevel(Levels[level]);
+        History.OnUndo += OnUndo;
     }
 	#endregion
 
@@ -194,6 +195,12 @@ public class Level : MonoBehaviour
         // Clear history.
         History.Wipe();
         History.Record();
+	}
+
+    void OnUndo()
+	{
+		GameOver(false);
+		Victory(false);
 	}
 	#endregion
 

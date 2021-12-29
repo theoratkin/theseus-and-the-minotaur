@@ -5,10 +5,15 @@ using UnityEngine;
 
 public class History : MonoBehaviour
 {
+	#region Events
+	public delegate void VoidNoArgs();
+    public event VoidNoArgs OnUndo;
+	#endregion
+
+
 	#region Inspector
 	public Character Player;
     public Character Minotaur;
-	public Level Level;
 	#endregion
 
 
@@ -69,8 +74,7 @@ public class History : MonoBehaviour
 			var last = history[history.Count - 1];
 			Player.SetPosition(last.player);
 			Minotaur.SetPosition(last.minotaur);
-			Level.GameOver(false);
-			Level.Victory(false);
+			OnUndo?.Invoke();
 		}
 	}
 
