@@ -113,6 +113,17 @@ public class Level : MonoBehaviour
         IsGameOver = state;
 	}
 
+	/// <summary>
+	/// Set victory state.
+	/// </summary>
+	/// <param name="state"></param>
+	public void Victory(bool state)
+	{
+        UI.SetVictoryText(state);
+        // Not using another variable because it serves the same purpose
+        IsGameOver = state;
+	}
+
 
 	/// <summary>
 	/// Reset current level.
@@ -139,12 +150,16 @@ public class Level : MonoBehaviour
     /// <summary>
     /// Load next level.
     /// </summary>
-    public void NextLevel()
+    public void NextLevel(bool showVictory = false)
 	{
         if (Levels.Length > level + 1)
 		{
 			level += 1;
             LoadLevel(Levels[level]);
+		}
+        else if (showVictory)
+		{
+            Victory(true);
 		}
 	}
 
@@ -167,6 +182,7 @@ public class Level : MonoBehaviour
         UI.SetLevelNumber(level + 1);
         UI.SetLevelCommentary(info.Commentary);
         UI.SetGameoverText(false);
+		UI.SetVictoryText(false);
         IsGameOver = false;
         // Clear history.
         history.Wipe();

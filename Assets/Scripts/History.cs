@@ -70,6 +70,7 @@ public class History : MonoBehaviour
 			Player.SetPosition(last.player);
 			Minotaur.SetPosition(last.minotaur);
 			Level.GameOver(false);
+			Level.Victory(false);
 		}
 	}
 

@@ -91,7 +91,7 @@ public class Player : Character
         // Victory.
         if (AtExit)
 		{
-            level.NextLevel();
+            level.NextLevel(true);
             return;
 		}
 

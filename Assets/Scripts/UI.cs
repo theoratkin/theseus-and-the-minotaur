@@ -13,6 +13,7 @@ public class UI : MonoBehaviour
 
 	#region Private fields
 	GameObject gameOver;
+	GameObject victory;
 	Text levelNumber;
 	Text levelCommentary;
 	#endregion
@@ -22,6 +23,7 @@ public class UI : MonoBehaviour
 	private void Start()
 	{
 		gameOver = transform.Find("bottom/gameover").gameObject;
+		victory = transform.Find("bottom/victory").gameObject;
 		levelNumber = transform.Find("top/level_text").GetComponent<Text>();
 		levelCommentary = transform.Find("top/comment").GetComponent<Text>();
 	}
@@ -29,6 +31,11 @@ public class UI : MonoBehaviour
 	public void SetGameoverText(bool state)
 	{
 		gameOver.SetActive(state);
+	}
+
+	public void SetVictoryText(bool state)
+	{
+		victory.SetActive(state);
 	}
 
 	public void SetLevelNumber(int number)
