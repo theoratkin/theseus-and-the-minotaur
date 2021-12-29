@@ -1527,16 +1527,21 @@ MonoBehaviour:
     PlayerPosition: {x: 6, y: 10}
     MinotaurPosition: {x: 6, y: 8}
     ExitPosition: {x: 8, y: 9}
-  - Commentary: Replica of 2st level
+  - Commentary: Replica of 2nd level
     LevelData: 4:7,1;5:7,2;6:7,3;7:7,1;8:7,1;9:7,1;10:7,1;4:8,2;9:8,1;11:8,2;4:9,2;5:9,1;9:9,2;10:9,2;11:9,2;4:10,2;5:10,2;6:10,2;11:10,2;4:11,3;5:11,1;6:11,1;7:11,1;8:11,1;9:11,1;10:11,1;11:11,2;
     PlayerPosition: {x: 6, y: 10}
     MinotaurPosition: {x: 4, y: 10}
     ExitPosition: {x: 5, y: 7}
-  - Commentary: Replica of 3st level
+  - Commentary: Replica of 3rd level
     LevelData: 6:7,1;7:7,1;8:7,1;6:8,3;9:8,2;6:9,2;7:9,2;9:9,3;6:10,2;7:10,1;9:10,1;6:11,3;7:11,1;8:11,1;9:11,2;
     PlayerPosition: {x: 7, y: 10}
     MinotaurPosition: {x: 7, y: 11}
     ExitPosition: {x: 9, y: 10}
+  - Commentary: Replica of 4th level
+    LevelData: 5:7,1;6:7,1;7:7,1;8:7,1;9:7,1;5:8,2;8:8,1;10:8,2;5:9,2;6:9,1;7:9,1;8:9,2;9:9,2;10:9,2;5:10,2;6:10,1;8:10,2;10:10,2;5:11,2;7:11,2;8:11,1;9:11,2;10:11,2;5:12,3;6:12,3;7:12,1;9:12,1;10:12,2;8:13,2;9:13,2;
+    PlayerPosition: {x: 6, y: 12}
+    MinotaurPosition: {x: 9, y: 11}
+    ExitPosition: {x: 8, y: 13}
   - Commentary: Fooling Cerberos (by me)
     LevelData: 6:4,1;7:4,1;8:4,1;6:5,2;9:5,2;6:6,2;9:6,2;6:7,2;7:7,2;8:7,2;9:7,2;6:8,2;7:8,2;8:8,2;9:8,2;6:9,2;8:9,2;9:9,2;6:10,2;7:10,3;8:10,2;9:10,2;6:11,3;8:11,1;9:11,2;7:12,2;8:12,2;
     PlayerPosition: {x: 7, y: 5}
