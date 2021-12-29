@@ -8,6 +8,11 @@ public class Player : Character
 {
     public Minotaur minotaur;
 
+    public bool AtExit
+	{
+        get { return level.GetTile(position.x, position.y).Exit; }
+	}
+
     protected override void Update()
     {
         base.Update();
@@ -35,6 +40,10 @@ public class Player : Character
         if (Input.GetKeyDown(KeyCode.LeftArrow))
             Move(-1, 0);
 
+        // Victory (but not loading next level yet).
+        if (AtExit)
+            return;
+
         // Wait turn.
         if (Input.GetKeyDown(KeyCode.W))
             minotaur.TakeTurn();
@@ -42,10 +51,6 @@ public class Player : Character
         // Minotaur moves if player moves.
         if (oldPos != position)
             minotaur.TakeTurn();
-
-        // Victory (but not loading next level yet).
-        if (level.GetTile(position.x, position.y).Exit)
-            return;
 
         // Game over.
         if (minotaur.position == position)
@@ -57,7 +62,7 @@ public class Player : Character
 		base.OnStop();
 
         // Victory.
-        if (level.GetTile(position.x, position.y).Exit)
+        if (AtExit)
 		{
             level.NextLevel();
             return;
