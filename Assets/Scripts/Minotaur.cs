@@ -10,13 +10,18 @@ public class Minotaur : Character
 
 
 	#region Movement
-	// Called after player moves or waits.
+    /// <summary>
+    /// Called after player moves or waits.
+    /// </summary>
 	public void TakeTurn()
 	{
         Step();
         Step();
 	}
 
+    /// <summary>
+    /// A single step, Minotaur can take 2.
+    /// </summary>
     private void Step()
 	{
         float right = GetPlayerDistance(1, 0);
@@ -40,6 +45,12 @@ public class Minotaur : Character
                 return;
 	}
 
+    /// <summary>
+    /// A distance to player if the minotaur would step to a given direction.
+    /// </summary>
+    /// <param name="xdir">Direction X.</param>
+    /// <param name="ydir">Direction Y.</param>
+    /// <returns></returns>
     public float GetPlayerDistance(int xdir, int ydir)
 	{
         return Vector2Int.Distance(player.position, position + new Vector2Int(xdir, ydir));
