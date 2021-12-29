@@ -30,7 +30,6 @@ public class Player : Character
         if (level.IsGameOver)
             return;
 
-        Vector2Int oldPos = position;
         if (Input.GetKeyDown(KeyCode.UpArrow))
             Move(0, 1);
         if (Input.GetKeyDown(KeyCode.DownArrow))
@@ -48,10 +47,6 @@ public class Player : Character
         if (Input.GetKeyDown(KeyCode.W))
             minotaur.TakeTurn();
 
-        // Minotaur moves if player moves.
-        if (oldPos != position)
-            minotaur.TakeTurn();
-
         // Game over.
         if (minotaur.position == position)
             level.GameOver();
@@ -67,5 +62,11 @@ public class Player : Character
             level.NextLevel();
             return;
 		}
+
+		minotaur.TakeTurn();
+
+        // Game over.
+        if (minotaur.position == position)
+            level.GameOver();
 	}
 }
