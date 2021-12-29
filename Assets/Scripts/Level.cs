@@ -3,6 +3,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Level : MonoBehaviour
 {
@@ -25,10 +26,13 @@ public class Level : MonoBehaviour
 
     public Character player;
     public Character minotaur;
+    public UI UI;
 
     public string LevelData;
 
     public LevelInfo[] Levels;
+
+    public bool IsGameOver { get; private set; }
 
     int level = 0;
 
@@ -70,6 +74,12 @@ public class Level : MonoBehaviour
         return tiles[y * FieldSize + x];
 	}
 
+    public void GameOver()
+	{
+        UI.SetGameoverText(true);
+        IsGameOver = true;
+	}
+
     public void Restart()
 	{
         LoadLevel(Levels[level]);
@@ -100,6 +110,9 @@ public class Level : MonoBehaviour
         player.SetPosition(info.PlayerPosition);
         minotaur.SetPosition(info.MinotaurPosition);
         GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
+        UI.SetLevelNumber(level + 1);
+        UI.SetGameoverText(false);
+        IsGameOver = false;
 	}
 
     // Writes current level data to the LevelData field.

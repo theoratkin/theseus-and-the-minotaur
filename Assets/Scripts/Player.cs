@@ -10,6 +10,19 @@ public class Player : Character
 
     void Update()
     {
+        // Restart level.
+        if (Input.GetKeyDown(KeyCode.R))
+            level.Restart();
+        // Next level.
+        if (Input.GetKeyDown(KeyCode.N))
+            level.NextLevel();
+        // Previous level.
+        if (Input.GetKeyDown(KeyCode.P))
+            level.PreviousLevel();
+
+        if (level.IsGameOver)
+            return;
+
         Vector2Int oldPos = position;
         if (Input.GetKeyDown(KeyCode.UpArrow))
             Move(0, 1);
@@ -28,21 +41,9 @@ public class Player : Character
         if (oldPos != position)
             minotaur.TakeTurn();
 
-        // Restart level.
-        if (Input.GetKeyDown(KeyCode.R))
-            level.Restart();
-        // Next level.
-        if (Input.GetKeyDown(KeyCode.N))
-            level.NextLevel();
-        // Previous level.
-        if (Input.GetKeyDown(KeyCode.P))
-            level.PreviousLevel();
-
         // Game over.
         if (minotaur.position == position)
-		{
-
-		}
+            level.GameOver();
 
         // Victory.
         if (level.GetTile(position.x, position.y).Exit)
