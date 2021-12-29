@@ -12,6 +12,7 @@ public class Level : MonoBehaviour
         public string LevelData;
         public Vector2Int PlayerPosition;
         public Vector2Int MinotaurPosition;
+        public Vector2Int ExitPosition;
 	}
 
     const float TileSize = 1f;
@@ -29,12 +30,14 @@ public class Level : MonoBehaviour
 
     public LevelInfo[] Levels;
 
+    int level = 0;
+
     List<Tile> tiles = new List<Tile>();
 
     void Start()
     {
         SpawnTiles(FieldSize, FieldSize);
-        LoadLevel(Levels[1]);
+        LoadLevel(Levels[level]);
     }
 
     // Initial placement of level tiles.
@@ -67,6 +70,28 @@ public class Level : MonoBehaviour
         return tiles[y * FieldSize + x];
 	}
 
+    public void Restart()
+	{
+        LoadLevel(Levels[level]);
+	}
+
+    public void PreviousLevel()
+	{
+        if (level - 1 >= 0)
+		{
+			level -= 1;
+            LoadLevel(Levels[level]);
+		}
+	}
+
+    public void NextLevel()
+	{
+        if (Levels.Length > level + 1)
+		{
+			level += 1;
+            LoadLevel(Levels[level]);
+		}
+	}
 
     // Load level data and characters position.
     public void LoadLevel(LevelInfo info)
@@ -74,6 +99,7 @@ public class Level : MonoBehaviour
         LoadFromLevelData(info.LevelData);
         player.SetPosition(info.PlayerPosition);
         minotaur.SetPosition(info.MinotaurPosition);
+        GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
 	}
 
     // Writes current level data to the LevelData field.
@@ -91,6 +117,12 @@ public class Level : MonoBehaviour
     // Loads level data from a string.
     void LoadFromLevelData(string levelData)
 	{
+        foreach (Tile tile in tiles)
+		{
+            tile.wall = Tile.Wall.None;
+            tile.Exit = false;
+            tile.UpdateWall();
+		}
         foreach (string tile in levelData.Split(';'))
 		{
             if (tile.Length == 0)
@@ -100,6 +132,7 @@ public class Level : MonoBehaviour
             string wall = fields[1];
             Tile script = transform.Find(name).GetComponent<Tile>();
             script.wall = (Tile.Wall)System.Convert.ToInt32(wall);
+            script.UpdateWall();
 		}
 	}
 }

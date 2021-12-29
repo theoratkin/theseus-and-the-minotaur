@@ -8,6 +8,18 @@ public class Tile : MonoBehaviour
 
     public Wall wall = Wall.None;
 
+    public bool Exit
+	{
+        get { return exit; }
+        set
+		{
+            exit = value;
+            transform.Find("exit").gameObject.SetActive(value);
+		}
+	}
+
+    bool exit;
+
     GameObject wallH = null;
     GameObject wallV = null;
 
@@ -22,7 +34,7 @@ public class Tile : MonoBehaviour
     }
 
     // Enable wall sprites according to the enum value.
-    void UpdateWall()
+    public void UpdateWall()
 	{
         if (wallH == null || wallV == null)
             return;

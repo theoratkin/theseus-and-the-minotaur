@@ -24,5 +24,15 @@ public class Player : Character
             minotaur.TakeTurn();
         if (oldPos != position)
             minotaur.TakeTurn();
+
+        if (Input.GetKeyDown(KeyCode.R))
+            level.Restart();
+        if (Input.GetKeyDown(KeyCode.N))
+            level.NextLevel();
+        if (Input.GetKeyDown(KeyCode.P))
+            level.PreviousLevel();
+
+        if (level.GetTile(position.x, position.y).Exit)
+            level.NextLevel();
     }
 }
