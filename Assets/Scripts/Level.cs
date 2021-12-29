@@ -180,7 +180,9 @@ public class Level : MonoBehaviour
 			LoadFromLevelData(info.LevelData);
         // Reset player and minotaur positions.
         Player.SetPosition(info.PlayerPosition);
+        Player.StopMovement();
         Minotaur.SetPosition(info.MinotaurPosition);
+        Minotaur.StopMovement();
         // Set exit tile.
         GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
         // Update UI text.

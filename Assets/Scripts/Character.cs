@@ -148,6 +148,16 @@ public class Character : MonoBehaviour
 		}
 	}
 
+    /// <summary>
+    /// Stop all movement immediately.
+    /// </summary>
+    public void StopMovement()
+	{
+        moving = false;
+        transform.position = new Vector2(position.x, position.y);
+        moveQueue.Clear();
+	}
+
 
     /// <summary>
     /// Called on the frame at which character stopped.
