@@ -1547,7 +1547,7 @@ MonoBehaviour:
     PlayerPosition: {x: 6, y: 10}
     MinotaurPosition: {x: 6, y: 7}
     ExitPosition: {x: 9, y: 11}
-  - Commentary: Fooling Cerberos (by me)
+  - Commentary: Fooling Cerberus (by me)
     LevelData: 6:4,1;7:4,1;8:4,1;6:5,2;9:5,2;6:6,2;9:6,2;6:7,2;7:7,2;8:7,2;9:7,2;6:8,2;7:8,2;8:8,2;9:8,2;6:9,2;8:9,2;9:9,2;6:10,2;7:10,3;8:10,2;9:10,2;6:11,3;8:11,1;9:11,2;7:12,2;8:12,2;
     PlayerPosition: {x: 7, y: 5}
     MinotaurPosition: {x: 7, y: 11}
