@@ -34,7 +34,7 @@ public class Level : MonoBehaviour
     void Start()
     {
         SpawnTiles(FieldSize, FieldSize);
-        LoadLevel(Levels[0]);
+        LoadLevel(Levels[1]);
     }
 
     // Initial placement of level tiles.
@@ -79,6 +79,7 @@ public class Level : MonoBehaviour
     // Writes current level data to the LevelData field.
     public void UpdateLevelData()
 	{
+        LevelData = "";
         foreach (Tile tile in tiles)
 		{
             if (tile.wall == Tile.Wall.None)

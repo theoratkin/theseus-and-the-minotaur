@@ -23,22 +23,24 @@ public class Character : MonoBehaviour
 	}
 
     // Move the character, if possible.
-	public void Move(Vector2Int dir)
+	public bool Move(Vector2Int dir)
 	{
-        if (CanMove(dir))
+        bool canMove = CanMove(dir);
+        if (canMove)
 			SetPosition(position + dir);
+        return canMove;
 	}
 
-	public void Move(int xdir, int ydir)
+	public bool Move(int xdir, int ydir)
 	{
-        Move(new Vector2Int(xdir, ydir));
+        return Move(new Vector2Int(xdir, ydir));
 	}
 
     // Checks whether the character can move to a given position.
     public bool CanMove(Vector2Int dir)
 	{
         Vector2Int target = position + dir;
-        Debug.Log(target);
+        //Debug.Log(target);
         if (dir.x > 0 && IsHorizontalWall(target)) // Right
             return false;
         if (dir.x < 0 && IsHorizontalWall(position)) // Left
