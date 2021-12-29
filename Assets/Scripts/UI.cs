@@ -7,7 +7,7 @@ public class UI : MonoBehaviour
 {
 	#region Inspector
 	public Level Level;
-	public History history;
+	public History History;
 	#endregion
 
 
@@ -56,10 +56,10 @@ public class UI : MonoBehaviour
 		if (name == "wait")
 		{
 			Level.Minotaur.TakeTurn();
-			history.Record();
+			History.Record();
 		}
 		if (name == "undo")
-			history.Undo();
+			History.Undo();
 		if (name == "restart")
 			Level.Restart();
 		if (name == "previous")
