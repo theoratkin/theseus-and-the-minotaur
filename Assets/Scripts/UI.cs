@@ -55,7 +55,7 @@ public class UI : MonoBehaviour
 	{
 		if (name == "wait")
 		{
-			Level.minotaur.TakeTurn();
+			Level.Minotaur.TakeTurn();
 			history.Record();
 		}
 		if (name == "undo")

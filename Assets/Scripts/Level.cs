@@ -27,10 +27,10 @@ public class Level : MonoBehaviour
     public Color TileColor;
     public Color TileOffsetColor;
 
-    public Player player;
-    public Minotaur minotaur;
+    public Player Player;
+    public Minotaur Minotaur;
     public UI UI;
-    public History history;
+    public History History;
 
     public string LevelData;
 
@@ -40,6 +40,11 @@ public class Level : MonoBehaviour
 
 	#region Properties
 	public bool IsGameOver { get; private set; }
+
+    public LevelInfo CurrentLevel
+	{
+        get { return Levels[level]; }
+	}
 	#endregion
 
 
@@ -174,8 +179,8 @@ public class Level : MonoBehaviour
         if (loadData)
 			LoadFromLevelData(info.LevelData);
         // Reset player and minotaur positions.
-        player.SetPosition(info.PlayerPosition);
-        minotaur.SetPosition(info.MinotaurPosition);
+        Player.SetPosition(info.PlayerPosition);
+        Minotaur.SetPosition(info.MinotaurPosition);
         // Set exit tile.
         GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
         // Update UI text.
@@ -185,8 +190,8 @@ public class Level : MonoBehaviour
 		UI.SetVictoryText(false);
         IsGameOver = false;
         // Clear history.
-        history.Wipe();
-        history.Record();
+        History.Wipe();
+        History.Record();
 	}
 	#endregion
 
