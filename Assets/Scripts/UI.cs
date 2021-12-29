@@ -9,6 +9,7 @@ public class UI : MonoBehaviour
 	Text levelText;
 
 	public Level Level;
+	public History history;
 
 	private void Start()
 	{
@@ -28,11 +29,14 @@ public class UI : MonoBehaviour
 
 	public void OnButtonClick(string name)
 	{
-		if (name == "previous")
-			Level.PreviousLevel();
+		if (name == "wait")
+		{
+			Level.minotaur.TakeTurn();
+			history.Record();
+		}
+		if (name == "undo")
+			history.Undo();
 		if (name == "restart")
 			Level.Restart();
-		if (name == "next")
-			Level.NextLevel();
 	}
 }

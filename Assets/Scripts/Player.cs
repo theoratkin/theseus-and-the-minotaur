@@ -45,17 +45,18 @@ public class Player : Character
 
         // Wait turn.
         if (Input.GetKeyDown(KeyCode.W))
+		{
             minotaur.TakeTurn();
+            base.OnStop();
+		}
 
         // Game over.
         if (minotaur.position == position)
-            level.GameOver();
+            level.GameOver(true);
     }
 
 	protected override void OnStop()
 	{
-		base.OnStop();
-
         // Victory.
         if (AtExit)
 		{
@@ -67,6 +68,8 @@ public class Player : Character
 
         // Game over.
         if (minotaur.position == position)
-            level.GameOver();
+            level.GameOver(true);
+
+		base.OnStop();
 	}
 }

@@ -24,9 +24,10 @@ public class Level : MonoBehaviour
     public Color TileColor;
     public Color TileOffsetColor;
 
-    public Character player;
-    public Character minotaur;
+    public Player player;
+    public Minotaur minotaur;
     public UI UI;
+    public History history;
 
     public string LevelData;
 
@@ -74,10 +75,10 @@ public class Level : MonoBehaviour
         return tiles[y * FieldSize + x];
 	}
 
-    public void GameOver()
+    public void GameOver(bool state)
 	{
-        UI.SetGameoverText(true);
-        IsGameOver = true;
+        UI.SetGameoverText(state);
+        IsGameOver = state;
 	}
 
     public void Restart()
@@ -113,6 +114,8 @@ public class Level : MonoBehaviour
         UI.SetLevelNumber(level + 1);
         UI.SetGameoverText(false);
         IsGameOver = false;
+        history.Wipe();
+        history.Record();
 	}
 
     // Writes current level data to the LevelData field.

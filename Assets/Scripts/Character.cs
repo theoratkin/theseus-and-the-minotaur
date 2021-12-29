@@ -6,6 +6,9 @@ using UnityEngine;
 
 public class Character : MonoBehaviour
 {
+    public delegate void VoidNoArg();
+    public event VoidNoArg OnStopEvent;
+
     public float Speed = 6f;
 
     public Vector2Int position { get; protected set; }
@@ -40,7 +43,7 @@ public class Character : MonoBehaviour
 
     protected virtual void OnStop()
 	{
-
+        OnStopEvent?.Invoke();
 	}
 
     // Set character's position on the grid.
