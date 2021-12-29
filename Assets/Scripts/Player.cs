@@ -41,12 +41,15 @@ public class Player : Character
         if (oldPos != position)
             minotaur.TakeTurn();
 
+        // Victory.
+        if (level.GetTile(position.x, position.y).Exit)
+		{
+            level.NextLevel();
+            return;
+		}
+
         // Game over.
         if (minotaur.position == position)
             level.GameOver();
-
-        // Victory.
-        if (level.GetTile(position.x, position.y).Exit)
-            level.NextLevel();
     }
 }
