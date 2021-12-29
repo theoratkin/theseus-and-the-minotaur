@@ -175,7 +175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -766,7 +766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -1314,6 +1314,10 @@ MonoBehaviour:
     PlayerPosition: {x: 6, y: 10}
     MinotaurPosition: {x: 4, y: 10}
     ExitPosition: {x: 5, y: 7}
+  - LevelData: 6:7,1;7:7,1;8:7,1;6:8,3;9:8,2;6:9,2;7:9,2;9:9,3;6:10,2;7:10,1;9:10,1;6:11,3;7:11,1;8:11,1;9:11,2;
+    PlayerPosition: {x: 7, y: 10}
+    MinotaurPosition: {x: 7, y: 11}
+    ExitPosition: {x: 9, y: 10}
 --- !u!4 &1413684839
 Transform:
   m_ObjectHideFlags: 0
@@ -1459,7 +1463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
