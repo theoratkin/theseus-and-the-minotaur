@@ -154,6 +154,10 @@ public class Character : MonoBehaviour
     /// </summary>
     protected virtual void OnStop()
 	{
+	}
+
+    protected void InvokeStopEvent()
+	{
         OnStopEvent?.Invoke();
 	}
 	#endregion

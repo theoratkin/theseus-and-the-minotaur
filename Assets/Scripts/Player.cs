@@ -54,6 +54,7 @@ public class Player : Character
     /// </summary>
     void PlayerInput()
 	{
+        // Ignore input during the game over state.
         if (level.IsGameOver)
             return;
 
@@ -76,7 +77,7 @@ public class Player : Character
             // Minotaur walks.
             minotaur.TakeTurn();
             // Invoking event.
-            base.OnStop();
+            InvokeStopEvent();
 			if (minotaur.position == position) // Game over
 				level.GameOver(true);
 		}
@@ -88,6 +89,8 @@ public class Player : Character
 	/// </summary>
 	protected override void OnStop()
 	{
+        base.OnStop();
+
         // Victory.
         if (AtExit)
 		{
@@ -103,7 +106,7 @@ public class Player : Character
             level.GameOver(true);
 
         // Invoking event.
-		base.OnStop();
+        InvokeStopEvent();
 	}
 	#endregion
 }
