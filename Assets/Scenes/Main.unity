@@ -208,7 +208,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1065638478}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_MethodName: _OnButtonClick
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -479,7 +479,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1065638478}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_MethodName: _OnButtonClick
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1011,7 +1011,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1065638478}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_MethodName: _OnButtonClick
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1898,7 +1898,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1065638478}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_MethodName: _OnButtonClick
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1977,7 +1977,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Player: {fileID: 1038970689}
   Minotaur: {fileID: 1128196694}
-  Level: {fileID: 1413684838}
 --- !u!4 &1983086448
 Transform:
   m_ObjectHideFlags: 0
@@ -2119,7 +2118,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1065638478}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: OnButtonClick
+        m_MethodName: _OnButtonClick
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 public class UI : MonoBehaviour
 {
-	#region Inspector
-	public Level Level;
-	public History History;
+	#region Events
+	public delegate void ButtonClick(string name);
+	public event ButtonClick OnButtonClick;
 	#endregion
 
 
@@ -51,21 +51,13 @@ public class UI : MonoBehaviour
 
 
 	#region Callbacks
-	public void OnButtonClick(string name)
+	/// <summary>
+	/// Called on any button click.
+	/// </summary>
+	/// <param name="name">Button name.</param>
+	public void _OnButtonClick(string name)
 	{
-		if (name == "wait")
-		{
-			Level.Minotaur.TakeTurn();
-			History.Record();
-		}
-		if (name == "undo")
-			History.Undo();
-		if (name == "restart")
-			Level.Restart();
-		if (name == "previous")
-			Level.PreviousLevel();
-		if (name == "next")
-			Level.NextLevel();
+		OnButtonClick?.Invoke(name);
 	}
 	#endregion
 }

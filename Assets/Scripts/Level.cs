@@ -61,6 +61,7 @@ public class Level : MonoBehaviour
         SpawnTiles(FieldSize, FieldSize);
         LoadLevel(Levels[level]);
         History.OnUndo += OnUndo;
+		UI.OnButtonClick += OnButtonClick;
     }
 	#endregion
 
@@ -108,7 +109,7 @@ public class Level : MonoBehaviour
 	#endregion
 
 
-	#region Level State
+	#region Game State
 	/// <summary>
 	/// Set game over state.
 	/// </summary>
@@ -118,6 +119,7 @@ public class Level : MonoBehaviour
         UI.SetGameoverText(state);
         IsGameOver = state;
 	}
+
 
 	/// <summary>
 	/// Set victory state.
@@ -129,8 +131,10 @@ public class Level : MonoBehaviour
         // Not using another variable because it serves the same purpose
         IsGameOver = state;
 	}
+	#endregion
 
 
+	#region Level State
 	/// <summary>
 	/// Reset current level.
 	/// </summary>
@@ -196,7 +200,34 @@ public class Level : MonoBehaviour
         History.Wipe();
         History.Record();
 	}
+	#endregion
 
+
+	#region Callbacks
+	/// <summary>
+	/// Called from UI.
+	/// </summary>
+	/// <param name="name">Button name.</param>
+	void OnButtonClick(string name)
+	{
+		if (name == "wait")
+		{
+			Minotaur.TakeTurn();
+			History.Record();
+		}
+		if (name == "undo")
+			History.Undo();
+		if (name == "restart")
+			Restart();
+		if (name == "previous")
+			PreviousLevel();
+		if (name == "next")
+			NextLevel();
+	}
+
+	/// <summary>
+	/// Called from History.
+	/// </summary>
     void OnUndo()
 	{
 		GameOver(false);
