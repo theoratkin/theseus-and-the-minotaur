@@ -42,6 +42,14 @@ public class Player : Character
         // Minotaur moves if player moves.
         if (oldPos != position)
             minotaur.TakeTurn();
+
+        // Victory (but not loading next level yet).
+        if (level.GetTile(position.x, position.y).Exit)
+            return;
+
+        // Game over.
+        if (minotaur.position == position)
+            level.GameOver();
     }
 
 	protected override void OnStop()
@@ -54,9 +62,5 @@ public class Player : Character
             level.NextLevel();
             return;
 		}
-
-        // Game over.
-        if (minotaur.position == position)
-            level.GameOver();
 	}
 }
