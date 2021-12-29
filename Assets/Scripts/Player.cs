@@ -78,9 +78,11 @@ public class Player : Character
             minotaur.TakeTurn();
             // Invoking event.
             InvokeStopEvent();
-			if (minotaur.position == position) // Game over
-				level.GameOver(true);
 		}
+
+        // Game over.
+		if (minotaur.position == position)
+			level.GameOver(true);
 	}
 
 
