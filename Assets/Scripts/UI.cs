@@ -62,6 +62,10 @@ public class UI : MonoBehaviour
 			history.Undo();
 		if (name == "restart")
 			Level.Restart();
+		if (name == "previous")
+			Level.PreviousLevel();
+		if (name == "next")
+			Level.NextLevel();
 	}
 	#endregion
 }
