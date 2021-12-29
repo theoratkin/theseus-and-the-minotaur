@@ -20,18 +20,31 @@ public class Player : Character
         if (Input.GetKeyDown(KeyCode.LeftArrow))
             Move(-1, 0);
 
+        // Wait turn.
         if (Input.GetKeyDown(KeyCode.W))
             minotaur.TakeTurn();
+
+        // Minotaur moves if player moves.
         if (oldPos != position)
             minotaur.TakeTurn();
 
+        // Restart level.
         if (Input.GetKeyDown(KeyCode.R))
             level.Restart();
+        // Next level.
         if (Input.GetKeyDown(KeyCode.N))
             level.NextLevel();
+        // Previous level.
         if (Input.GetKeyDown(KeyCode.P))
             level.PreviousLevel();
 
+        // Game over.
+        if (minotaur.position == position)
+		{
+
+		}
+
+        // Victory.
         if (level.GetTile(position.x, position.y).Exit)
             level.NextLevel();
     }
