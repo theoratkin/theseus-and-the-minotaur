@@ -205,7 +205,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 45665680}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1065638478}
+        m_TargetAssemblyTypeName: UI, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: previous
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &45665680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -784,7 +796,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 560664964}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1065638478}
+        m_TargetAssemblyTypeName: UI, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: restart
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &560664964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1069,6 +1093,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca3d326e68f2d53468500aa69ab1bb68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Level: {fileID: 1413684838}
 --- !u!1 &1128196691
 GameObject:
   m_ObjectHideFlags: 0
@@ -1464,7 +1489,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1893809987}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1065638478}
+        m_TargetAssemblyTypeName: UI, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: next
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1893809987
 MonoBehaviour:
   m_ObjectHideFlags: 0

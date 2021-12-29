@@ -8,6 +8,8 @@ public class UI : MonoBehaviour
 	GameObject gameOver;
 	Text levelText;
 
+	public Level Level;
+
 	private void Start()
 	{
 		gameOver = transform.Find("bottom/gameover").gameObject;
@@ -22,5 +24,15 @@ public class UI : MonoBehaviour
 	public void SetLevelNumber(int number)
 	{
         levelText.text = string.Format("Level {0}", number);
+	}
+
+	public void OnButtonClick(string name)
+	{
+		if (name == "previous")
+			Level.PreviousLevel();
+		if (name == "restart")
+			Level.Restart();
+		if (name == "next")
+			Level.NextLevel();
 	}
 }
