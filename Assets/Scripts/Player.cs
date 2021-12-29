@@ -1,22 +1,41 @@
 // Player controller.
 
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Player : Character
 {
-    public Minotaur minotaur;
+	#region Inspector
+	public Minotaur minotaur;
+	#endregion
 
-    public bool AtExit
+
+	#region Properties
+	/// <summary>
+	/// Whether the player is currently standing at the exit.
+	/// </summary>
+	public bool AtExit
 	{
         get { return level.GetTile(position.x, position.y).Exit; }
 	}
+	#endregion
 
-    protected override void Update()
+
+	#region Input
+	protected override void Update()
     {
         base.Update();
 
+        LevelInput();
+
+        PlayerInput();
+    }
+
+
+	/// <summary>
+	/// Shortcuts to change current level.
+	/// </summary>
+	void LevelInput()
+	{
         // Restart level.
         if (Input.GetKeyDown(KeyCode.R))
             level.Restart();
@@ -27,6 +46,14 @@ public class Player : Character
         if (Input.GetKeyDown(KeyCode.P))
             level.PreviousLevel();
 
+	}
+
+
+    /// <summary>
+    /// Player movement input.
+    /// </summary>
+    void PlayerInput()
+	{
         if (level.IsGameOver)
             return;
 
@@ -43,18 +70,22 @@ public class Player : Character
         if (AtExit)
             return;
 
-        // Wait turn.
+        // Skip turn.
         if (Input.GetKeyDown(KeyCode.W))
 		{
+            // Minotaur walks.
             minotaur.TakeTurn();
+            // Invoking event.
             base.OnStop();
+			if (minotaur.position == position) // Game over
+				level.GameOver(true);
 		}
+	}
 
-        // Game over.
-        if (minotaur.position == position)
-            level.GameOver(true);
-    }
 
+	/// <summary>
+	/// Called after the player stops.
+	/// </summary>
 	protected override void OnStop()
 	{
         // Victory.
@@ -64,12 +95,15 @@ public class Player : Character
             return;
 		}
 
+        // Minotaur waits for the player to stop.
 		minotaur.TakeTurn();
 
         // Game over.
         if (minotaur.position == position)
             level.GameOver(true);
 
+        // Invoking event.
 		base.OnStop();
 	}
+	#endregion
 }

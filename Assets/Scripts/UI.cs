@@ -1,17 +1,24 @@
-using System.Collections;
-using System.Collections.Generic;
+// Game UI helper.
+
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UI : MonoBehaviour
 {
+	#region Inspector
+	public Level Level;
+	public History history;
+	#endregion
+
+
+	#region Private fields
 	GameObject gameOver;
 	Text levelNumber;
 	Text levelCommentary;
+	#endregion
 
-	public Level Level;
-	public History history;
 
+	#region Text/UI state
 	private void Start()
 	{
 		gameOver = transform.Find("bottom/gameover").gameObject;
@@ -33,7 +40,10 @@ public class UI : MonoBehaviour
 	{
 		levelCommentary.text = text;
 	}
+	#endregion
 
+
+	#region Callbacks
 	public void OnButtonClick(string name)
 	{
 		if (name == "wait")
@@ -46,4 +56,5 @@ public class UI : MonoBehaviour
 		if (name == "restart")
 			Level.Restart();
 	}
+	#endregion
 }

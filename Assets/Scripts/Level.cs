@@ -1,13 +1,18 @@
-// Script that manages level data
+// Script that manages level and tile data.
 
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Level : MonoBehaviour
 {
-    [System.Serializable]
+	#region Constants
+	const float TileSize = 1f;
+    const int FieldSize = 16;
+	#endregion
+
+
+	#region Inspector
+	[System.Serializable]
     public struct LevelInfo
 	{
         public string Commentary;
@@ -17,10 +22,7 @@ public class Level : MonoBehaviour
         public Vector2Int ExitPosition;
 	}
 
-    const float TileSize = 1f;
-    const int FieldSize = 16;
-
-    public GameObject TilePrefab;
+	public GameObject TilePrefab;
 
     public Color TileColor;
     public Color TileOffsetColor;
@@ -33,21 +35,37 @@ public class Level : MonoBehaviour
     public string LevelData;
 
     public LevelInfo[] Levels;
+	#endregion
 
-    public bool IsGameOver { get; private set; }
 
-    int level = 0;
+	#region Properties
+	public bool IsGameOver { get; private set; }
+	#endregion
+
+
+	#region Private fields
+	int level = 0;
 
     List<Tile> tiles = new List<Tile>();
+	#endregion
 
-    void Start()
+
+	#region Initialization
+	void Start()
     {
         SpawnTiles(FieldSize, FieldSize);
         LoadLevel(Levels[level]);
     }
+	#endregion
 
-    // Initial placement of level tiles.
-    void SpawnTiles(int w, int h)
+
+	#region Tiles
+	/// <summary>
+	/// Initial placement of level tiles.
+	/// </summary>
+	/// <param name="w"></param>
+	/// <param name="h"></param>
+	void SpawnTiles(int w, int h)
 	{
         for (int y = 0; y < h; ++y)
 		{
@@ -70,23 +88,44 @@ public class Level : MonoBehaviour
 		}
 	}
 
-    // Get tile by its indices.
+
+    /// <summary>
+    /// Get tile by its position.
+    /// </summary>
+    /// <param name="x"></param>
+    /// <param name="y"></param>
+    /// <returns></returns>
     public Tile GetTile(int x, int y)
 	{
         return tiles[y * FieldSize + x];
 	}
+	#endregion
 
-    public void GameOver(bool state)
+
+	#region Level State
+	/// <summary>
+	/// Set game over state.
+	/// </summary>
+	/// <param name="state"></param>
+	public void GameOver(bool state)
 	{
         UI.SetGameoverText(state);
         IsGameOver = state;
 	}
 
-    public void Restart()
+
+	/// <summary>
+	/// Reset current level.
+	/// </summary>
+	public void Restart()
 	{
         LoadLevel(Levels[level], false);
 	}
 
+
+    /// <summary>
+    /// Load previous level.
+    /// </summary>
     public void PreviousLevel()
 	{
         if (level - 1 >= 0)
@@ -96,6 +135,10 @@ public class Level : MonoBehaviour
 		}
 	}
 
+
+    /// <summary>
+    /// Load next level.
+    /// </summary>
     public void NextLevel()
 	{
         if (Levels.Length > level + 1)
@@ -105,24 +148,38 @@ public class Level : MonoBehaviour
 		}
 	}
 
-    // Load level data and characters position.
-    public void LoadLevel(LevelInfo info, bool loadData = true)
+
+	/// <summary>
+	/// Load level data and characters position.
+	/// </summary>
+	/// <param name="info">Level to load.</param>
+	/// <param name="loadData">Whether to load the level data or just set player positions.</param>
+	public void LoadLevel(LevelInfo info, bool loadData = true)
 	{
         if (loadData)
 			LoadFromLevelData(info.LevelData);
+        // Reset player and minotaur positions.
         player.SetPosition(info.PlayerPosition);
         minotaur.SetPosition(info.MinotaurPosition);
+        // Set exit tile.
         GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
+        // Update UI text.
         UI.SetLevelNumber(level + 1);
         UI.SetLevelCommentary(info.Commentary);
         UI.SetGameoverText(false);
         IsGameOver = false;
+        // Clear history.
         history.Wipe();
         history.Record();
 	}
+	#endregion
 
-    // Writes current level data to the LevelData field.
-    public void UpdateLevelData()
+
+	#region Level Data
+	/// <summary>
+	/// Deserializes/writes current level data to the LevelData field.
+	/// </summary>
+	public void UpdateLevelData()
 	{
         LevelData = "";
         foreach (Tile tile in tiles)
@@ -133,7 +190,11 @@ public class Level : MonoBehaviour
 		}
 	}
 
-    // Loads level data from a string.
+
+    /// <summary>
+    /// Loads level data from a string.
+    /// </summary>
+    /// <param name="levelData">Serialized level data.</param>
     void LoadFromLevelData(string levelData)
 	{
         foreach (Tile tile in tiles)
@@ -154,4 +215,5 @@ public class Level : MonoBehaviour
             script.UpdateWall();
 		}
 	}
+	#endregion
 }

@@ -1,15 +1,17 @@
 // Minotaur AI.
 
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Minotaur : Character
 {
-    public Player player;
+	#region Inspector
+	public Player player;
+	#endregion
 
-    // Called after player moves or waits.
-    public void TakeTurn()
+
+	#region Movement
+	// Called after player moves or waits.
+	public void TakeTurn()
 	{
         Step();
         Step();
@@ -42,4 +44,5 @@ public class Minotaur : Character
 	{
         return Vector2Int.Distance(player.position, position + new Vector2Int(xdir, ydir));
 	}
+	#endregion
 }

@@ -1,14 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
+// Script that is attached to a tile.
+
 using UnityEngine;
 
 public class Tile : MonoBehaviour
 {
-    public enum Wall { None, H, V, Corner }
+	#region Inspector
+	public enum Wall { None, H, V, Corner }
 
     public Wall wall = Wall.None;
+	#endregion
 
-    public bool Exit
+
+	#region Properties
+	public bool Exit
 	{
         get { return exit; }
         set
@@ -19,13 +23,18 @@ public class Tile : MonoBehaviour
 	}
 
     bool exit;
+	#endregion
 
-    GameObject wallH = null;
+
+	#region Private fields
+	GameObject wallH = null;
     GameObject wallV = null;
 
     Level level = null;
+	#endregion
 
-    void Start()
+
+	void Start()
     {
         wallH = transform.Find("h").gameObject;
         wallV = transform.Find("v").gameObject;
@@ -33,7 +42,10 @@ public class Tile : MonoBehaviour
         UpdateWall();
     }
 
-    // Enable wall sprites according to the enum value.
+
+    /// <summary>
+    /// Enable wall sprites according to the enum value.
+    /// </summary>
     public void UpdateWall()
 	{
         if (wallH == null || wallV == null)
@@ -59,11 +71,14 @@ public class Tile : MonoBehaviour
 		}
 	}
 
-    // Called on inspector GUI change.
-    // Needed to easily design levels at runtime.
-    //
-    // Unity will throw warnings because it doesn't like when you change
-    // objects inside OnValidate(), but they will never be in the final build.
+
+    /// <summary>
+    /// Called on inspector GUI change.
+    /// Needed to easily design levels at runtime.
+    ///
+    /// Unity will throw warnings because it doesn't like when you change
+    /// objects inside OnValidate(), but they will never be in the final build.
+    /// </summary>
     void OnValidate()
     {
         UpdateWall();

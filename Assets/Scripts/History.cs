@@ -1,28 +1,39 @@
 // Script for tracking movement history.
 
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class History : MonoBehaviour
 {
-    public Character Player;
+	#region Inspector
+	public Character Player;
     public Character Minotaur;
 	public Level Level;
+	#endregion
 
-    struct Snapshot
+
+	#region Private fields
+	struct Snapshot
 	{
         public Vector2Int player;
         public Vector2Int minotaur;
 	}
 
     List<Snapshot> history = new List<Snapshot>();
+	#endregion
+
 
 	private void Start()
 	{
+		// Snapshots are taken when the player stops.
 		Player.OnStopEvent += Record;
 	}
 
+
+	#region History
+	/// <summary>
+	/// Takes a snapshot if there was any change.
+	/// </summary>
 	public void Record()
 	{
 		if (history.Count == 0)
@@ -37,11 +48,19 @@ public class History : MonoBehaviour
 		}
 	}
 
+
+	/// <summary>
+	/// Wipes history.
+	/// </summary>
 	public void Wipe()
 	{
 		history.Clear();
 	}
 
+
+	/// <summary>
+	/// Reverts characters positions one stap back.
+	/// </summary>
 	public void Undo()
 	{
 		if (history.Count > 1)
@@ -54,6 +73,10 @@ public class History : MonoBehaviour
 		}
 	}
 
+
+	/// <summary>
+	/// Creates a snapshot of current character positions.
+	/// </summary>
 	private void TakeSnapshot()
 	{
 		Snapshot snapshot;
@@ -61,4 +84,5 @@ public class History : MonoBehaviour
 		snapshot.minotaur = Minotaur.position;
 		history.Add(snapshot);
 	}
+	#endregion
 }
