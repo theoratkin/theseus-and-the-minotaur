@@ -7,24 +7,24 @@ public class History : MonoBehaviour
 {
 	#region Events
 	public delegate void VoidNoArgs();
-    public event VoidNoArgs OnUndo;
+	public event VoidNoArgs OnUndo;
 	#endregion
 
 
 	#region Inspector
 	public Character Player;
-    public Character Minotaur;
+	public Character Minotaur;
 	#endregion
 
 
 	#region Private fields
 	struct Snapshot
 	{
-        public Vector2Int player;
-        public Vector2Int minotaur;
+		public Vector2Int player;
+		public Vector2Int minotaur;
 	}
 
-    List<Snapshot> history = new List<Snapshot>();
+	List<Snapshot> history = new List<Snapshot>();
 	#endregion
 
 

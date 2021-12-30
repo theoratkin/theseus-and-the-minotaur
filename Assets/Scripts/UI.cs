@@ -40,7 +40,7 @@ public class UI : MonoBehaviour
 
 	public void SetLevelNumber(int number)
 	{
-        levelNumber.text = string.Format("Level {0}", number);
+		levelNumber.text = string.Format("Level {0}", number);
 	}
 
 	public void SetLevelCommentary(string text)

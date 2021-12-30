@@ -15,20 +15,20 @@ public class Player : Character
 	/// </summary>
 	public bool AtExit
 	{
-        get { return level.GetTile(position.x, position.y).Exit; }
+		get { return level.GetTile(position.x, position.y).Exit; }
 	}
 	#endregion
 
 
 	#region Input
 	protected override void Update()
-    {
-        base.Update();
+	{
+		base.Update();
 
-        LevelInput();
+		LevelInput();
 
-        PlayerInput();
-    }
+		PlayerInput();
+	}
 
 
 	/// <summary>
@@ -36,51 +36,51 @@ public class Player : Character
 	/// </summary>
 	void LevelInput()
 	{
-        // Restart level.
-        if (Input.GetKeyDown(KeyCode.R))
-            level.Restart();
-        // Next level.
-        if (Input.GetKeyDown(KeyCode.N))
-            level.NextLevel();
-        // Previous level.
-        if (Input.GetKeyDown(KeyCode.P))
-            level.PreviousLevel();
+		// Restart level.
+		if (Input.GetKeyDown(KeyCode.R))
+			level.Restart();
+		// Next level.
+		if (Input.GetKeyDown(KeyCode.N))
+			level.NextLevel();
+		// Previous level.
+		if (Input.GetKeyDown(KeyCode.P))
+			level.PreviousLevel();
 
 	}
 
 
-    /// <summary>
-    /// Player movement input.
-    /// </summary>
-    void PlayerInput()
+	/// <summary>
+	/// Player movement input.
+	/// </summary>
+	void PlayerInput()
 	{
-        // Ignore input during the game over state.
-        if (level.IsGameOver)
-            return;
+		// Ignore input during the game over state.
+		if (level.IsGameOver)
+			return;
 
-        if (Input.GetKeyDown(KeyCode.UpArrow))
-            Move(0, 1);
-        if (Input.GetKeyDown(KeyCode.DownArrow))
-            Move(0, -1);
-        if (Input.GetKeyDown(KeyCode.RightArrow))
-            Move(1, 0);
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
-            Move(-1, 0);
+		if (Input.GetKeyDown(KeyCode.UpArrow))
+			Move(0, 1);
+		if (Input.GetKeyDown(KeyCode.DownArrow))
+			Move(0, -1);
+		if (Input.GetKeyDown(KeyCode.RightArrow))
+			Move(1, 0);
+		if (Input.GetKeyDown(KeyCode.LeftArrow))
+			Move(-1, 0);
 
-        // Victory (but not loading next level yet).
-        if (AtExit)
-            return;
+		// Victory (but not loading next level yet).
+		if (AtExit)
+			return;
 
-        // Skip turn.
-        if (Input.GetKeyDown(KeyCode.W))
+		// Skip turn.
+		if (Input.GetKeyDown(KeyCode.W))
 		{
-            // Minotaur walks.
-            minotaur.TakeTurn();
-            // Invoking event.
-            InvokeStopEvent();
+			// Minotaur walks.
+			minotaur.TakeTurn();
+			// Invoking event.
+			InvokeStopEvent();
 		}
 
-        // Game over.
+		// Game over.
 		if (minotaur.position == position)
 			level.GameOver(true);
 	}
@@ -91,24 +91,24 @@ public class Player : Character
 	/// </summary>
 	protected override void OnStop()
 	{
-        base.OnStop();
+		base.OnStop();
 
-        // Victory.
-        if (AtExit)
+		// Victory.
+		if (AtExit)
 		{
-            level.NextLevel(true);
-            return;
+			level.NextLevel(true);
+			return;
 		}
 
-        // Minotaur waits for the player to stop.
+		// Minotaur waits for the player to stop.
 		minotaur.TakeTurn();
 
-        // Game over.
-        if (minotaur.position == position)
-            level.GameOver(true);
+		// Game over.
+		if (minotaur.position == position)
+			level.GameOver(true);
 
-        // Invoking event.
-        InvokeStopEvent();
+		// Invoking event.
+		InvokeStopEvent();
 	}
 	#endregion
 }

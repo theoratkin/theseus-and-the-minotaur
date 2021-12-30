@@ -7,43 +7,43 @@ public class Level : MonoBehaviour
 {
 	#region Constants
 	const float TileSize = 1f;
-    const int FieldSize = 16;
+	const int FieldSize = 16;
 	#endregion
 
 
 	#region Inspector
 	[System.Serializable]
-    public struct LevelInfo
+	public struct LevelInfo
 	{
-        public string Commentary;
-        public string LevelData;
-        public Vector2Int PlayerPosition;
-        public Vector2Int MinotaurPosition;
-        public Vector2Int ExitPosition;
+		public string Commentary;
+		public string LevelData;
+		public Vector2Int PlayerPosition;
+		public Vector2Int MinotaurPosition;
+		public Vector2Int ExitPosition;
 	}
 
 	public GameObject TilePrefab;
 
-    public Color TileColor;
-    public Color TileOffsetColor;
+	public Color TileColor;
+	public Color TileOffsetColor;
 
-    public Player Player;
-    public Minotaur Minotaur;
-    public UI UI;
-    public History History;
+	public Player Player;
+	public Minotaur Minotaur;
+	public UI UI;
+	public History History;
 
-    public string LevelData;
+	public string LevelData;
 
-    public LevelInfo[] Levels;
+	public LevelInfo[] Levels;
 	#endregion
 
 
 	#region Properties
 	public bool IsGameOver { get; private set; }
 
-    public LevelInfo CurrentLevel
+	public LevelInfo CurrentLevel
 	{
-        get { return Levels[level]; }
+		get { return Levels[level]; }
 	}
 	#endregion
 
@@ -51,18 +51,18 @@ public class Level : MonoBehaviour
 	#region Private fields
 	int level = 0;
 
-    List<Tile> tiles = new List<Tile>();
+	List<Tile> tiles = new List<Tile>();
 	#endregion
 
 
 	#region Initialization
 	void Start()
-    {
-        SpawnTiles(FieldSize, FieldSize);
-        LoadLevel(Levels[level]);
-        History.OnUndo += OnUndo;
+	{
+		SpawnTiles(FieldSize, FieldSize);
+		LoadLevel(Levels[level]);
+		History.OnUndo += OnUndo;
 		UI.OnButtonClick += OnButtonClick;
-    }
+	}
 	#endregion
 
 
@@ -74,37 +74,37 @@ public class Level : MonoBehaviour
 	/// <param name="h"></param>
 	void SpawnTiles(int w, int h)
 	{
-        for (int y = 0; y < h; ++y)
+		for (int y = 0; y < h; ++y)
 		{
-            for (int x = 0; x < w; ++x)
+			for (int x = 0; x < w; ++x)
 			{
-                // Spawning a tile.
-                GameObject tile = Instantiate(TilePrefab);
-                tile.transform.position = new Vector2(x * TileSize, y * TileSize);
-                tile.transform.parent = transform;
-                tile.name = string.Format("{0}:{1}", x, y);
-                tiles.Add(tile.GetComponent<Tile>());
+				// Spawning a tile.
+				GameObject tile = Instantiate(TilePrefab);
+				tile.transform.position = new Vector2(x * TileSize, y * TileSize);
+				tile.transform.parent = transform;
+				tile.name = string.Format("{0}:{1}", x, y);
+				tiles.Add(tile.GetComponent<Tile>());
 
-                // Setting different color to offset tiles so the grid is visible.
-                SpriteRenderer renderer = tile.GetComponent<SpriteRenderer>();
-                bool isOffset = (x % 2 == 0 && y % 2 != 0) || (x % 2 != 0 && y % 2 == 0);
-                renderer.color = TileColor;
-                if (isOffset)
-                    renderer.color = TileOffsetColor;
+				// Setting different color to offset tiles so the grid is visible.
+				SpriteRenderer renderer = tile.GetComponent<SpriteRenderer>();
+				bool isOffset = (x % 2 == 0 && y % 2 != 0) || (x % 2 != 0 && y % 2 == 0);
+				renderer.color = TileColor;
+				if (isOffset)
+					renderer.color = TileOffsetColor;
 			}
 		}
 	}
 
 
-    /// <summary>
-    /// Get tile by its position.
-    /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <returns></returns>
-    public Tile GetTile(int x, int y)
+	/// <summary>
+	/// Get tile by its position.
+	/// </summary>
+	/// <param name="x"></param>
+	/// <param name="y"></param>
+	/// <returns></returns>
+	public Tile GetTile(int x, int y)
 	{
-        return tiles[y * FieldSize + x];
+		return tiles[y * FieldSize + x];
 	}
 	#endregion
 
@@ -116,8 +116,8 @@ public class Level : MonoBehaviour
 	/// <param name="state"></param>
 	public void GameOver(bool state)
 	{
-        UI.SetGameoverText(state);
-        IsGameOver = state;
+		UI.SetGameoverText(state);
+		IsGameOver = state;
 	}
 
 
@@ -127,9 +127,9 @@ public class Level : MonoBehaviour
 	/// <param name="state"></param>
 	public void Victory(bool state)
 	{
-        UI.SetVictoryText(state);
-        // Not using another variable because it serves the same purpose
-        IsGameOver = state;
+		UI.SetVictoryText(state);
+		// Not using another variable because it serves the same purpose
+		IsGameOver = state;
 	}
 	#endregion
 
@@ -140,36 +140,36 @@ public class Level : MonoBehaviour
 	/// </summary>
 	public void Restart()
 	{
-        LoadLevel(Levels[level], false);
+		LoadLevel(Levels[level], false);
 	}
 
 
-    /// <summary>
-    /// Load previous level.
-    /// </summary>
-    public void PreviousLevel()
+	/// <summary>
+	/// Load previous level.
+	/// </summary>
+	public void PreviousLevel()
 	{
-        if (level - 1 >= 0)
+		if (level - 1 >= 0)
 		{
 			level -= 1;
-            LoadLevel(Levels[level]);
+			LoadLevel(Levels[level]);
 		}
 	}
 
 
-    /// <summary>
-    /// Load next level.
-    /// </summary>
-    public void NextLevel(bool showVictory = false)
+	/// <summary>
+	/// Load next level.
+	/// </summary>
+	public void NextLevel(bool showVictory = false)
 	{
-        if (Levels.Length > level + 1)
+		if (Levels.Length > level + 1)
 		{
 			level += 1;
-            LoadLevel(Levels[level]);
+			LoadLevel(Levels[level]);
 		}
-        else if (showVictory)
+		else if (showVictory)
 		{
-            Victory(true);
+			Victory(true);
 		}
 	}
 
@@ -181,24 +181,24 @@ public class Level : MonoBehaviour
 	/// <param name="loadData">Whether to load the level data or just set player positions.</param>
 	public void LoadLevel(LevelInfo info, bool loadData = true)
 	{
-        if (loadData)
+		if (loadData)
 			LoadFromLevelData(info.LevelData);
-        // Reset player and minotaur positions.
-        Player.SetPosition(info.PlayerPosition);
-        Player.StopMovement();
-        Minotaur.SetPosition(info.MinotaurPosition);
-        Minotaur.StopMovement();
-        // Set exit tile.
-        GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
-        // Update UI text.
-        UI.SetLevelNumber(level + 1);
-        UI.SetLevelCommentary(info.Commentary);
-        UI.SetGameoverText(false);
+		// Reset player and minotaur positions.
+		Player.SetPosition(info.PlayerPosition);
+		Player.StopMovement();
+		Minotaur.SetPosition(info.MinotaurPosition);
+		Minotaur.StopMovement();
+		// Set exit tile.
+		GetTile(info.ExitPosition.x, info.ExitPosition.y).Exit = true;
+		// Update UI text.
+		UI.SetLevelNumber(level + 1);
+		UI.SetLevelCommentary(info.Commentary);
+		UI.SetGameoverText(false);
 		UI.SetVictoryText(false);
-        IsGameOver = false;
-        // Clear history.
-        History.Wipe();
-        History.Record();
+		IsGameOver = false;
+		// Clear history.
+		History.Wipe();
+		History.Record();
 	}
 	#endregion
 
@@ -228,7 +228,7 @@ public class Level : MonoBehaviour
 	/// <summary>
 	/// Called from History.
 	/// </summary>
-    void OnUndo()
+	void OnUndo()
 	{
 		GameOver(false);
 		Victory(false);
@@ -242,38 +242,38 @@ public class Level : MonoBehaviour
 	/// </summary>
 	public void UpdateLevelData()
 	{
-        LevelData = "";
-        foreach (Tile tile in tiles)
+		LevelData = "";
+		foreach (Tile tile in tiles)
 		{
-            if (tile.wall == Tile.Wall.None)
-                continue; // Ignore empty tiles
-            LevelData += string.Format("{0},{1};", tile.name, (int)tile.wall);
+			if (tile.wall == Tile.Wall.None)
+				continue; // Ignore empty tiles
+			LevelData += string.Format("{0},{1};", tile.name, (int)tile.wall);
 		}
 	}
 
 
-    /// <summary>
-    /// Loads level data from a string.
-    /// </summary>
-    /// <param name="levelData">Serialized level data.</param>
-    void LoadFromLevelData(string levelData)
+	/// <summary>
+	/// Loads level data from a string.
+	/// </summary>
+	/// <param name="levelData">Serialized level data.</param>
+	void LoadFromLevelData(string levelData)
 	{
-        foreach (Tile tile in tiles)
+		foreach (Tile tile in tiles)
 		{
-            tile.wall = Tile.Wall.None;
-            tile.Exit = false;
-            tile.UpdateWall();
+			tile.wall = Tile.Wall.None;
+			tile.Exit = false;
+			tile.UpdateWall();
 		}
-        foreach (string tile in levelData.Split(';'))
+		foreach (string tile in levelData.Split(';'))
 		{
-            if (tile.Length == 0)
-                continue;
-            string[] fields = tile.Split(',');
-            string name = fields[0];
-            string wall = fields[1];
-            Tile script = transform.Find(name).GetComponent<Tile>();
-            script.wall = (Tile.Wall)System.Convert.ToInt32(wall);
-            script.UpdateWall();
+			if (tile.Length == 0)
+				continue;
+			string[] fields = tile.Split(',');
+			string name = fields[0];
+			string wall = fields[1];
+			Tile script = transform.Find(name).GetComponent<Tile>();
+			script.wall = (Tile.Wall)System.Convert.ToInt32(wall);
+			script.UpdateWall();
 		}
 	}
 	#endregion
